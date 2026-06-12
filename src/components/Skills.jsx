@@ -43,10 +43,13 @@ const Skills = () => {
                 {skillCategories.map((category, index) => (
                     <motion.div
                         key={category.title}
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: index * 0.1 }}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: false, margin: "-144px 0px -144px 0px" }}
+                        variants={{
+                            hidden: { opacity: 0, x: -20, transition: { duration: 0.6, ease: "easeInOut" } },
+                            visible: { opacity: 1, x: 0, transition: { delay: index * 0.1, duration: 0.5 } }
+                        }}
                     >
                         <h3 style={{
                             fontSize: '1.5rem',
@@ -56,18 +59,29 @@ const Skills = () => {
                         }}>
                             {category.title}
                         </h3>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
-                            {category.skills.map(skill => (
-                                <span key={skill} style={{
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-lg)' }}>
+                            {category.skills.map((skill, i) => (
+                                <motion.span 
+                                    key={skill} 
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: false, margin: "-144px 0px -144px 0px" }}
+                                    variants={{
+                                        hidden: { opacity: 0, scale: 0.9, transition: { duration: 0.4, ease: "easeInOut" } },
+                                        visible: { opacity: 1, scale: 1, transition: { delay: (index * 0.1) + (i * 0.05), duration: 0.3 } }
+                                    }}
+                                    whileHover={{ scale: 1.15, y: -5, borderColor: 'var(--accent-orange)', backgroundColor: 'rgba(255,85,0,0.05)' }}
+                                    style={{
                                     padding: '8px 16px',
                                     background: 'rgba(255,255,255,0.03)',
                                     border: '1px solid var(--border-subtle)',
                                     borderRadius: '4px',
                                     fontSize: '1rem',
-                                    color: 'var(--fg-primary)'
+                                    color: 'var(--fg-primary)',
+                                    transition: 'border-color 0.3s ease'
                                 }}>
                                     {skill}
-                                </span>
+                                </motion.span>
                             ))}
                         </div>
                     </motion.div>

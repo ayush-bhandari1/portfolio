@@ -13,9 +13,16 @@ const Hero = () => {
 
                 {/* Role Ticker / Meta info */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: false, margin: "-100px 0px 0px 0px" }}
+                    variants={{
+                        hidden: { opacity: 0 },
+                        visible: {
+                            opacity: 1,
+                            transition: { staggerChildren: 0.15 }
+                        }
+                    }}
                     style={{
                         display: 'flex',
                         gap: 'var(--space-md)',
@@ -27,42 +34,61 @@ const Hero = () => {
                         flexWrap: 'wrap'
                     }}
                 >
-                    <span>:: FULL_STACK_DEV</span>
-                    <span>:: OPEN_SOURCE</span>
-                    <span>:: DISTRIBUTED_SYSTEMS</span>
+                    {[':: FULL_STACK_DEV', ':: OPEN_SOURCE', ':: DISTRIBUTED_SYSTEMS'].map((tag) => (
+                        <motion.span 
+                            key={tag}
+                            variants={{
+                                hidden: { opacity: 0, y: 10, transition: { duration: 0.6, ease: "easeInOut" } },
+                                visible: { opacity: 1, y: 0, transition: { ease: [0.2, 0.8, 0.2, 1], duration: 0.6 } }
+                            }}
+                            whileHover={{ y: -8, color: 'var(--fg-primary)', cursor: 'crosshair' }}
+                        >
+                            {tag}
+                        </motion.span>
+                    ))}
                 </motion.div>
 
                 {/* Main Title - Split for animation */}
-                <h1 style={{
+                <motion.h1 
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: false, margin: "-200px 0px 0px 0px" }}
+                    style={{
                     fontSize: 'clamp(3rem, 15vw, 12rem)',
                     lineHeight: '0.85',
                     marginLeft: '-0.05em' /* Optical adjustment */
                 }}>
                     <div style={{ overflow: 'hidden' }}>
                         <motion.div
-                            initial={{ y: '100%' }}
-                            animate={{ y: 0 }}
-                            transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1], delay: 0.2 }}
+                            variants={{
+                                hidden: { y: '100%', transition: { duration: 0.8, ease: "easeInOut" } },
+                                visible: { y: 0, transition: { duration: 1, ease: [0.2, 0.8, 0.2, 1], delay: 0.1 } }
+                            }}
                         >
                             AYUSH
                         </motion.div>
                     </div>
                     <div style={{ overflow: 'hidden' }}>
                         <motion.div
-                            initial={{ y: '100%' }}
-                            animate={{ y: 0 }}
-                            transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1], delay: 0.3 }}
+                            variants={{
+                                hidden: { y: '100%', transition: { duration: 0.8, ease: "easeInOut" } },
+                                visible: { y: 0, transition: { duration: 1, ease: [0.2, 0.8, 0.2, 1], delay: 0.2 } }
+                            }}
                             style={{ color: 'transparent', WebkitTextStroke: '2px var(--fg-primary)' }}
                         >
                             BHANDARI
                         </motion.div>
                     </div>
-                </h1>
+                </motion.h1>
 
                 <motion.p
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1, delay: 0.6 }}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: false, margin: "-200px 0px 0px 0px" }}
+                    variants={{
+                        hidden: { opacity: 0, y: 20, transition: { duration: 0.8, ease: "easeInOut" } },
+                        visible: { opacity: 1, y: 0, transition: { duration: 1, delay: 0.4 } }
+                    }}
                     style={{
                         maxWidth: '600px',
                         marginTop: 'var(--space-lg)',

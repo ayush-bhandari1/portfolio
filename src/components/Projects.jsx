@@ -24,17 +24,37 @@ const projects = [
     }
 ];
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, index }) => {
     return (
         <motion.div
-            whileHover={{ y: -5 }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, margin: "-200px 0px -200px 0px" }}
+            variants={{
+                hidden: { 
+                    opacity: 0, 
+                    y: 30, 
+                    transition: { duration: 0.6, ease: "easeInOut" } 
+                },
+                visible: { 
+                    opacity: 1, 
+                    y: 0, 
+                    transition: { duration: 0.6, delay: index * 0.1, ease: [0.2, 0.8, 0.2, 1] } 
+                }
+            }}
+            whileHover={{ 
+                y: -15, 
+                borderColor: 'var(--accent-orange)',
+                boxShadow: '0 15px 40px -10px rgba(255,85,0,0.3)'
+            }}
             style={{
                 border: '1px solid var(--border-subtle)',
                 padding: 'var(--space-md)',
                 background: 'rgba(255,255,255,0.02)',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: 'var(--space-sm)'
+                gap: 'var(--space-sm)',
+                transition: 'border-color 0.3s ease'
             }}
         >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 'var(--space-sm)' }}>
@@ -81,8 +101,8 @@ const Projects = () => {
                 gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
                 gap: 'var(--space-md)'
             }}>
-                {projects.map(p => (
-                    <ProjectCard key={p.id} project={p} />
+                {projects.map((p, index) => (
+                    <ProjectCard key={p.id} project={p} index={index} />
                 ))}
             </div>
         </section>

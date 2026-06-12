@@ -2,6 +2,10 @@ import { motion } from 'framer-motion';
 
 const achievements = [
     {
+        title: 'GirlScript Summer of Code (GSSoC) \'26',
+        desc: 'Successfully cleared GSSoC 2026 and actively worked as a dedicated open-source contributor.'
+    },
+    {
         title: 'SIH, NIT Campus Hackathon',
         desc: 'Led a multidisciplinary team through ideation, system design, and delivery. Contributed as full-stack developer ensuring integration.'
     },
@@ -59,9 +63,14 @@ const Achievements = () => {
                 {achievements.map((item, i) => (
                     <motion.div
                         key={i}
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: false, margin: "-144px 0px -144px 0px" }}
+                        variants={{
+                            hidden: { opacity: 0, x: -20, transition: { duration: 0.6, ease: "easeInOut" } },
+                            visible: { opacity: 1, x: 0, transition: { duration: 0.5, delay: i * 0.15, ease: [0.2, 0.8, 0.2, 1] } }
+                        }}
+                        whileHover={{ x: 20 }}
                         style={{
                             borderLeft: '2px solid var(--accent-orange)',
                             paddingLeft: 'var(--space-md)'
@@ -91,10 +100,23 @@ const Achievements = () => {
                 {contributions.map((item, i) => (
                     <motion.div
                         key={i}
-                        whileHover={{ background: 'rgba(255,255,255,0.02)' }}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: false, margin: "-144px 0px -144px 0px" }}
+                        variants={{
+                            hidden: { opacity: 0, y: 20, transition: { duration: 0.6, ease: "easeInOut" } },
+                            visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.1, ease: [0.2, 0.8, 0.2, 1] } }
+                        }}
+                        whileHover={{ 
+                            y: -12,
+                            background: 'rgba(255,255,255,0.05)',
+                            borderColor: 'rgba(255, 85, 0, 0.8)',
+                            boxShadow: '0 10px 30px -15px rgba(255,85,0,0.2)'
+                        }}
                         style={{
                             padding: 'var(--space-md)',
-                            border: '1px solid var(--border-subtle)'
+                            border: '1px solid var(--border-subtle)',
+                            transition: 'border-color 0.3s ease'
                         }}
                     >
                         <h3 style={{ color: 'var(--accent-orange)', marginBottom: 'var(--space-sm)', fontFamily: 'monospace' }}>{item.project}</h3>
