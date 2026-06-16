@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 const achievements = [
     {
         title: 'GirlScript Summer of Code (GSSoC) \'26',
-        desc: 'Successfully cleared GSSoC 2026 and actively worked as a dedicated open-source contributor.'
+        desc: 'Successfully cleared GSSoC 2026 and actively working as a dedicated open-source contributor.'
     },
     {
         title: 'SIH, NIT Campus Hackathon',
@@ -21,24 +21,68 @@ const achievements = [
 
 const contributions = [
     {
-        project: 'Bitcoin Keeper Community',
-        desc: 'Improved project documentation and visual structure, enhancing onboarding and developer experience.'
+        project: 'Security Warning System for Git-Tracked Sensitive Files',
+        desc: 'Engineered a detection pipeline to scan Git-tracked files against sensitive patterns, generating preemptive warnings to prevent credential leaks.',
+        type: 'Backend',
+        link: 'https://github.com/StatTag/StatWrap/pull/327',
+        pr: '#327' ,
+        concepts: ['TypeScript', 'GIT', 'Electron', 'React JS']
     },
     {
-        project: 'AsyncAPI Website',
-        desc: 'Fixed frontend rendering bugs for empty data arrays, ensuring predictable UI behavior.'
+        project: 'Author Detection from RMarkdown & Quarto Files',
+        desc: 'Built a recursive metadata extraction engine for RMarkdown and Quarto files, automating author discovery and unifying the parsing pipeline.',
+        type: 'Backend',
+        link: 'https://github.com/StatTag/StatWrap/pull/336',
+        pr: '#336',
+        concepts: ['Recursive Traversal', 'Metadata Extraction', 'Pattern-based Discovery']
     },
     {
-        project: 'KubeStellar (CNCF)',
-        desc: 'Resolved UI overlap issues improving form usability and visual consistency.'
+        project: 'Asynchronous Webhook Processing with BullMQ',
+        desc: 'Migrated synchronous webhooks to a BullMQ background worker, eliminating API bottlenecks and reducing CRUD latency through asynchronous processing.',
+        type: 'Backend',
+        link: 'https://github.com/geturbackend/urBackend/pull/223',
+        pr: '#223',
+        concepts: ['Asynchronous Processing', 'BullMQ', 'Queue Architecture', 'Optimization']
     },
     {
-        project: 'AsyncAPI Repository',
-        desc: 'Identified and reported Tailwind CSS typo and animation consistency issues.'
+        project: 'API Response Standardization Across Backend',
+        desc: 'Standardized the backend API contract by centralizing error handling and response structures across all Express controllers and global middleware.',
+        type: 'Backend',
+        link: 'https://github.com/geturbackend/urBackend/pull/304',
+        pr: '#304, #299, #270',
+        concepts: ['API Design', 'Middleware Architecture', 'Global Error Handling']
     },
     {
-        project: 'UI Enhancements (AsyncAPI)',
-        desc: 'Raised feature enhancement proposals for more interactive and dynamic interfaces.'
+        project: 'Atomic RLS Filter Execution for Deletion Engine',
+        desc: 'Optimized deletion workflows by injecting Row Level Security (RLS) checks directly into MongoDB queries, reducing DB round-trips via atomic operations.',
+        type: 'Backend',
+        link: 'https://github.com/geturbackend/urBackend/pull/232',
+        pr: '#232',
+        concepts: ['RLS', 'MongoDB Atomic Ops', 'Authorization Architecture']
+    },
+    {
+        project: 'Migrating Legacy Electron Setup to Stable Release',
+        desc: 'Upgraded Electron and ecosystem packages, modernizing the app startup lifecycle from legacy initialization to recommended promise-based workflows.',
+        type: 'Dependency Migration',
+        link: 'https://github.com/StatTag/StatWrap/pull/392',
+        pr: '#392',
+        concepts: ['Electron', 'Dependency Management', 'Async Patterns']
+    },
+    {
+        project: 'Modernizing Legacy React Components',
+        desc: 'Migrated frontend codebase to the latest React version by replacing deprecated defaultProps with ES6 default parameter destructuring across 13 components.',
+        type: 'Dependency Migration',
+        link: 'https://github.com/StatTag/StatWrap/pull/385',
+        pr: '#385',
+        concepts: ['React Modernization', 'ES6 Destructuring', 'Legacy Refactoring']
+    },
+    {
+        project: 'Expanding Automated Test Coverage for Inngest Workflows',
+        desc: 'Designed unit tests and mock harnesses for Inngest workflow functions, increasing automated coverage across critical execution paths and building reusable utilities to prevent regressions.',
+        type: 'Testing',
+        link: 'https://github.com/Coder-s-OG-s/MergeShip/pull/232',
+        pr: '#232, #120',
+        concepts: ['Unit Testing', 'Mock Harness Design', 'Assertion Patterns']
     }
 ];
 
@@ -116,13 +160,113 @@ const Achievements = () => {
                         style={{
                             padding: 'var(--space-md)',
                             border: '1px solid var(--border-subtle)',
-                            transition: 'border-color 0.3s ease'
+                            background: 'rgba(255,255,255,0.01)',
+                            transition: 'all 0.3s ease',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 'var(--space-sm)',
+                            position: 'relative'
                         }}
                     >
-                        <h3 style={{ color: 'var(--accent-orange)', marginBottom: 'var(--space-sm)', fontFamily: 'monospace' }}>{item.project}</h3>
-                        <p style={{ color: 'var(--fg-secondary)', lineHeight: '1.4' }}>{item.desc}</p>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                            <span style={{ 
+                                fontSize: '0.75rem', 
+                                fontFamily: 'monospace', 
+                                color: 'var(--accent-orange)',
+                                border: '1px solid rgba(255, 85, 0, 0.3)',
+                                padding: '2px 8px',
+                                borderRadius: '4px',
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.05em'
+                            }}>
+                                {item.type}
+                            </span>
+                            <a 
+                                href={item.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ 
+                                    fontSize: '0.85rem', 
+                                    color: 'var(--fg-tertiary)', 
+                                    textDecoration: 'none',
+                                    fontFamily: 'monospace',
+                                    transition: 'color 0.2s ease, border-color 0.2s ease',
+                                    lineHeight: 1,
+                                    borderBottom: '1px solid transparent'
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.target.style.color = 'var(--accent-orange)';
+                                    e.target.style.borderBottomColor = 'var(--accent-orange)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.target.style.color = 'var(--fg-tertiary)';
+                                    e.target.style.borderBottomColor = 'transparent';
+                                }}
+                            >
+                                PR {item.pr}
+                            </a>
+                        </div>
+
+                        <h3 style={{ color: 'var(--fg-primary)', fontSize: '1.25rem', fontFamily: 'var(--font-display)', marginTop: 'var(--space-xs)' }}>
+                            {item.project}
+                        </h3>
+                        
+                        <p style={{ color: 'var(--fg-secondary)', lineHeight: '1.6', flexGrow: 1 }}>
+                            {item.desc}
+                        </p>
+
+                        <div style={{ 
+                            marginTop: 'var(--space-sm)', 
+                            display: 'flex',
+                            gap: 'var(--space-xs)',
+                            flexWrap: 'wrap'
+                        }}>
+                            {item.concepts.map(c => (
+                                <span key={c} style={{
+                                    fontSize: '0.75rem',
+                                    color: 'var(--fg-secondary)',
+                                    background: 'rgba(255,255,255,0.03)',
+                                    border: '1px solid var(--border-subtle)',
+                                    padding: '4px 10px',
+                                    borderRadius: '12px',
+                                    fontFamily: 'monospace'
+                                }}>
+                                    {c}
+                                </span>
+                            ))}
+                        </div>
                     </motion.div>
                 ))}
+            </div>
+
+            {/* Centered Portfolio Button */}
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 'var(--space-lg)' }}>
+                <motion.a 
+                    href="https://1drv.ms/w/c/9ff3070b64a6e2d0/IQCHLIPDAlVYR6YTD3w3m3MeAXlwBkUHmtRWfbDcUPaOvEk?e=LdSqrE"
+                    target='_blank'
+                    whileHover={{ 
+                        scale: 1.05, 
+                        boxShadow: '0 10px 30px -10px rgba(255, 85, 0, 0.6)' 
+                    }}
+                    whileTap={{ scale: 0.95 }}
+                    style={{
+                        padding: '16px 40px',
+                        fontSize: '1.25rem',
+                        fontFamily: 'monospace',
+                        color: 'var(--bg-primary)',
+                        background: 'var(--accent-orange)',
+                        border: '1px solid var(--accent-orange)',
+                        textDecoration: 'none',
+                        cursor: 'pointer',
+                        fontWeight: 'bold',
+                        letterSpacing: '2px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px'
+                    }}
+                >
+                    PORTFOLIO
+                </motion.a>
             </div>
         </section>
     );
