@@ -30,74 +30,90 @@ const achievements = [
 const contributions = [
     {
         project: 'Fedimint (fedimint)',
-        desc: 'Built end-to-end Nostr NIP-87 federation discovery across Rust, WASM, and UniFFI mobile bindings, durable metadata storage, SHA-256 binary/tarball verification, and single-ABI Android Nix targets.',
+        points: [
+            'Nostr NIP-87 federation discovery across Rust, WASM & UniFFI.',
+            'Durable metadata storage & consensus projection facades.',
+            'SHA-256 binary/tarball verification & single-ABI Android Nix.'
+        ],
         type: 'Bitcoin / L2',
-        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Afedimint',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/fedimint.md',
-        pr: 'PRs ↗',
         concepts: ['Rust', 'UniFFI', 'Nostr NIP-87', 'Nix', 'SHA-256']
     },
     {
         project: 'CNCF (Kubernetes SIGs & Velero)',
-        desc: 'Resolved cluster bootstrap deadlocks in node-readiness-controller with in-tree MutatingAdmissionPolicy CEL rules, fixed NodeReconciler FailedNodes state leaks, hardened Helm HA, and refactored context.Context in Velero.',
+        points: [
+            'In-tree MutatingAdmissionPolicy CEL rules for bootstrap deadlocks.',
+            'Fixed NodeReconciler FailedNodes state leaks & hardened Helm HA.',
+            'Refactored context.Context propagation in Velero core.'
+        ],
         type: 'Cloud Native',
-        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Akubernetes-sigs+org%3Avelero-io+org%3Aheadlamp-k8s',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/cncf.md',
-        pr: 'PRs ↗',
         concepts: ['Go', 'Kubernetes', 'CEL', 'Helm', 'Velero']
     },
     {
         project: 'Trajectory-IR (Coder-s-OG-s)',
-        desc: 'Fixed >= 2^53 JSON integer replay divergence and credential/trace redaction filters, and conducted 48+ peer security reviews covering TOCTOU CWE-367, zip-bomb limits, SQLite lock contention, and OpenSSF Scorecard.',
+        points: [
+            'Fixed >= 2^53 JSON integer replay divergence.',
+            'Built credential & internal trace redaction filters.',
+            '48+ security reviews (TOCTOU CWE-367, Scorecard, SQLite locks).'
+        ],
         type: 'Security',
-        link: 'https://github.com/Coder-s-OG-s/Trajectory-IR/pulls?q=is%3Apr+author%3AAyush4958',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/coder-s-ogs.md',
-        pr: 'PRs ↗',
         concepts: ['CWE-367', 'OpenSSF Scorecard', 'Determinism', 'Security Reviews']
     },
     {
         project: 'MergeShip (Coder-s-OG-s)',
-        desc: 'Implemented a centralized Dead Letter Queue (DLQ) with manual retry triggers, built deterministic unit test harnesses for Inngest background workflows, and added action authorization and CI telemetry.',
+        points: [
+            'Centralized Dead Letter Queue (DLQ) with manual retry triggers.',
+            'Deterministic unit test harnesses for Inngest workflows.',
+            'Action authorization & CI status telemetry.'
+        ],
         type: 'Backend / Testing',
-        link: 'https://github.com/Coder-s-OG-s/MergeShip/pulls?q=is%3Apr+author%3AAyush4958',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/coder-s-ogs.md',
-        pr: 'PRs ↗',
         concepts: ['DLQ', 'Inngest', 'Unit Testing', 'Mock Harnesses']
     },
     {
         project: 'StatWrap (StatTag)',
-        desc: 'Achieved a 50x search query speedup via race-safe caching, decoupled O(N * H) AST parsing with a 10k-file circuit breaker, added Rust/Go/SQL/Java parsers, and led Electron/React migrations.',
+        points: [
+            '50x search query speedup via race-safe caching.',
+            '10k-file AST circuit breaker decoupling O(N * H) parsing.',
+            'Added Rust/Go/SQL/Java parsers & Electron/React upgrades.'
+        ],
         type: 'Performance',
-        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3AStatTag',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/statwrap.md',
-        pr: 'PRs ↗',
         concepts: ['Caching', 'AST Parsing', 'Circuit Breaker', 'Electron']
     },
     {
         project: 'urBackend (geturbackend)',
-        desc: 'Implemented sliding-window BullMQ worker rate limiting, asynchronous webhook queue offloading, Personal Access Token auth, API error standardization, and atomic RLS deletion cascading.',
+        points: [
+            'Sliding-window BullMQ worker rate limiting & async webhooks.',
+            'Personal Access Token (PAT) auth & AppError standardization.',
+            'Atomic Row-Level Security (RLS) deletion cascading.'
+        ],
         type: 'Backend',
-        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Ageturbackend',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/urbackend.md',
-        pr: 'PRs ↗',
         concepts: ['BullMQ', 'Rate Limiting', 'RLS', 'MongoDB', 'API Design']
     },
     {
         project: 'Stratum V2 (stratum-mining)',
-        desc: 'Hardened Docker daemon socket timeout handling and orchestration edge cases, centralized UI error states, and added log severity diagnostics in sv2-ui.',
+        points: [
+            'Docker daemon socket timeout resilience & edge-case fixes.',
+            'Centralized UI error states & unreachable node banners.',
+            'Log severity color-coding for mining observability.'
+        ],
         type: 'Bitcoin / Mining',
-        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Astratum-mining',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/bitcoin-ecosystem.md',
-        pr: 'PRs ↗',
         concepts: ['Stratum V2', 'Docker', 'Error Diagnostics', 'Observability']
     },
     {
         project: 'Processing Foundation (processing)',
-        desc: 'Fixed static p5.Vector Friendly Error System bindings, documented accessibility best practices, localized v2 docs, and reviewed AST transpiler and pixel-loop performance PRs in p5.js.',
+        points: [
+            'Fixed static p5.Vector Friendly Error System (FES) bindings.',
+            'Documented accessibility best practices & Hindi v2 docs.',
+            'Reviewed AST transpiler & pixel-loop performance PRs.'
+        ],
         type: 'Open Source',
-        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Aprocessing',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/processing.md',
-        pr: 'PRs ↗',
         concepts: ['JavaScript', 'AST Reviews', 'Performance', 'Accessibility']
     }
 ];
@@ -231,9 +247,21 @@ const Achievements = () => {
                             {item.project}
                         </h3>
                         
-                        <p style={{ color: 'var(--fg-secondary)', lineHeight: '1.6', flexGrow: 1 }}>
-                            {item.desc}
-                        </p>
+                        <ul style={{
+                            color: 'var(--fg-secondary)',
+                            lineHeight: '1.5',
+                            flexGrow: 1,
+                            paddingLeft: '1.1rem',
+                            margin: 0,
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '6px',
+                            fontSize: '0.92rem'
+                        }}>
+                            {item.points.map((pt, idx) => (
+                                <li key={idx}>{pt}</li>
+                            ))}
+                        </ul>
 
                         <div style={{ 
                             marginTop: 'var(--space-sm)', 
@@ -259,8 +287,8 @@ const Achievements = () => {
                 ))}
             </div>
 
-            {/* Centered GitHub & OSS Directory Buttons */}
-            <div style={{ display: 'flex', justifyContent: 'center', gap: 'var(--space-md)', flexWrap: 'wrap', marginTop: 'var(--space-lg)' }}>
+            {/* Centered GitHub Button */}
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 'var(--space-lg)' }}>
                 <motion.a 
                     href="https://github.com/Ayush4958"
                     target='_blank'
@@ -287,34 +315,6 @@ const Achievements = () => {
                     }}
                 >
                     GITHUB ↗
-                </motion.a>
-                <motion.a 
-                    href="https://github.com/Ayush4958/Ayush4958"
-                    target='_blank'
-                    rel="noopener noreferrer"
-                    whileHover={{ 
-                        scale: 1.05,
-                        borderColor: 'var(--accent-orange)',
-                        color: 'var(--accent-orange)'
-                    }}
-                    whileTap={{ scale: 0.95 }}
-                    style={{
-                        padding: '16px 32px',
-                        fontSize: '1.1rem',
-                        fontFamily: 'monospace',
-                        color: 'var(--fg-primary)',
-                        background: 'transparent',
-                        border: '1px solid var(--border-subtle)',
-                        textDecoration: 'none',
-                        cursor: 'pointer',
-                        fontWeight: 'bold',
-                        letterSpacing: '2px',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px'
-                    }}
-                >
-                    OSS INDEX ↗
                 </motion.a>
             </div>
         </section>

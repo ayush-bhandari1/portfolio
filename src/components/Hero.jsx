@@ -3,11 +3,11 @@ import { motion } from 'framer-motion';
 const Hero = () => {
     return (
         <section style={{
-            minHeight: '90vh',
+            minHeight: '100vh',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
-            paddingTop: '10vh'
+            paddingTop: '6vh'
         }}>
             <div className="container">
 
@@ -115,8 +115,9 @@ const Hero = () => {
                         gap: 'var(--space-md)',
                         marginTop: 'var(--space-lg)',
                         flexWrap: 'wrap',
-                        fontFamily: 'monospace',
-                        fontSize: '0.85rem'
+                        fontFamily: 'var(--font-body)',
+                        fontSize: '0.85rem',
+                        letterSpacing: '0.05em'
                     }}
                 >
                     {[
