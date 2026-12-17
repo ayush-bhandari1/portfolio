@@ -31,9 +31,9 @@ const contributions = [
     {
         project: 'Fedimint (fedimint)',
         points: [
-            'Nostr NIP-87 federation discovery across Rust, WASM & UniFFI.',
-            'Durable metadata storage & consensus projection facades.',
-            'SHA-256 binary/tarball verification & single-ABI Android Nix.'
+            'SDK & Cross-Language FFI',
+            'Security & Checksum Verification',
+            'CI/CD & Nix Build Systems'
         ],
         type: 'Bitcoin / L2',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/fedimint.md',
@@ -42,9 +42,9 @@ const contributions = [
     {
         project: 'CNCF (Kubernetes SIGs & Velero)',
         points: [
-            'In-tree MutatingAdmissionPolicy CEL rules for bootstrap deadlocks.',
-            'Fixed NodeReconciler FailedNodes state leaks & hardened Helm HA.',
-            'Refactored context.Context propagation in Velero core.'
+            'Kubernetes Admission Control',
+            'Controller & Reconciler Logic',
+            'Helm & E2E Testing'
         ],
         type: 'Cloud Native',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/cncf.md',
@@ -53,9 +53,9 @@ const contributions = [
     {
         project: 'Trajectory-IR (Coder-s-OG-s)',
         points: [
-            'Fixed >= 2^53 JSON integer replay divergence.',
-            'Built credential & internal trace redaction filters.',
-            '48+ security reviews (TOCTOU CWE-367, Scorecard, SQLite locks).'
+            'Security & Runtime Auditing',
+            'Replay Determinism',
+            'Supply-Chain & CI Hardening'
         ],
         type: 'Security',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/coder-s-ogs.md',
@@ -64,9 +64,9 @@ const contributions = [
     {
         project: 'MergeShip (Coder-s-OG-s)',
         points: [
-            'Centralized Dead Letter Queue (DLQ) with manual retry triggers.',
-            'Deterministic unit test harnesses for Inngest workflows.',
-            'Action authorization & CI status telemetry.'
+            'Backend & Queue Architecture',
+            'Unit & Workflow Testing',
+            'CI Telemetry & Auth'
         ],
         type: 'Backend / Testing',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/coder-s-ogs.md',
@@ -75,9 +75,9 @@ const contributions = [
     {
         project: 'StatWrap (StatTag)',
         points: [
-            '50x search query speedup via race-safe caching.',
-            '10k-file AST circuit breaker decoupling O(N * H) parsing.',
-            'Added Rust/Go/SQL/Java parsers & Electron/React upgrades.'
+            'Performance & Caching',
+            'AST Parsing & Language Support',
+            'Dependency Migration'
         ],
         type: 'Performance',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/statwrap.md',
@@ -86,9 +86,9 @@ const contributions = [
     {
         project: 'urBackend (geturbackend)',
         points: [
-            'Sliding-window BullMQ worker rate limiting & async webhooks.',
-            'Personal Access Token (PAT) auth & AppError standardization.',
-            'Atomic Row-Level Security (RLS) deletion cascading.'
+            'Backend & API Architecture',
+            'Queueing & Rate Limiting',
+            'Auth & Row-Level Security'
         ],
         type: 'Backend',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/urbackend.md',
@@ -97,9 +97,9 @@ const contributions = [
     {
         project: 'Stratum V2 (stratum-mining)',
         points: [
-            'Docker daemon socket timeout resilience & edge-case fixes.',
-            'Centralized UI error states & unreachable node banners.',
-            'Log severity color-coding for mining observability.'
+            'Docker & Socket Resilience',
+            'UI Error Diagnostics',
+            'Observability & Logging'
         ],
         type: 'Bitcoin / Mining',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/bitcoin-ecosystem.md',
@@ -108,9 +108,9 @@ const contributions = [
     {
         project: 'Processing Foundation (processing)',
         points: [
-            'Fixed static p5.Vector Friendly Error System (FES) bindings.',
-            'Documented accessibility best practices & Hindi v2 docs.',
-            'Reviewed AST transpiler & pixel-loop performance PRs.'
+            'Core Library & Validation',
+            'Code & Performance Reviews',
+            'Documentation & Localization'
         ],
         type: 'Open Source',
         docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/processing.md',
