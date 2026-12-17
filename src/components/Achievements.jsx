@@ -33,38 +33,43 @@ const contributions = [
         desc: 'Built end-to-end Nostr NIP-87 federation discovery across Rust, WASM, and UniFFI mobile bindings, durable metadata storage, SHA-256 binary/tarball verification, and single-ABI Android Nix targets.',
         type: 'Bitcoin / L2',
         link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Afedimint',
+        docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/fedimint.md',
         pr: 'PRs ↗',
         concepts: ['Rust', 'UniFFI', 'Nostr NIP-87', 'Nix', 'SHA-256']
     },
     {
-        project: 'Kubernetes SIGs (kubernetes-sigs)',
-        desc: 'Resolved cluster bootstrap deadlocks in node-readiness-controller with in-tree MutatingAdmissionPolicy CEL rules, fixed NodeReconciler FailedNodes state leaks, and hardened Helm HA deployments.',
+        project: 'CNCF (Kubernetes SIGs & Velero)',
+        desc: 'Resolved cluster bootstrap deadlocks in node-readiness-controller with in-tree MutatingAdmissionPolicy CEL rules, fixed NodeReconciler FailedNodes state leaks, hardened Helm HA, and refactored context.Context in Velero.',
         type: 'Cloud Native',
-        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Akubernetes-sigs',
+        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Akubernetes-sigs+org%3Avelero-io+org%3Aheadlamp-k8s',
+        docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/cncf.md',
         pr: 'PRs ↗',
-        concepts: ['Go', 'Kubernetes', 'CEL', 'Helm', 'E2E Testing']
+        concepts: ['Go', 'Kubernetes', 'CEL', 'Helm', 'Velero']
     },
     {
-        project: 'Velero (velero-io)',
-        desc: 'Refactored context.Context propagation across core Kubernetes Secret and Namespace utilities in velero-io/velero to preserve cancellation signals and distributed tracing.',
-        type: 'Cloud Native',
-        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Avelero-io',
+        project: 'Trajectory-IR (Coder-s-OG-s)',
+        desc: 'Fixed >= 2^53 JSON integer replay divergence and credential/trace redaction filters, and conducted 48+ peer security reviews covering TOCTOU CWE-367, zip-bomb limits, SQLite lock contention, and OpenSSF Scorecard.',
+        type: 'Security',
+        link: 'https://github.com/Coder-s-OG-s/Trajectory-IR/pulls?q=is%3Apr+author%3AAyush4958',
+        docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/coder-s-ogs.md',
         pr: 'PRs ↗',
-        concepts: ['Go', 'Velero', 'context.Context', 'Kubernetes']
+        concepts: ['CWE-367', 'OpenSSF Scorecard', 'Determinism', 'Security Reviews']
     },
     {
-        project: 'Coder-s-OG-s (Trajectory-IR & MergeShip)',
-        desc: 'Fixed >= 2^53 JSON integer replay divergence and credential redaction in Trajectory-IR (plus 48+ TOCTOU/Scorecard reviews), and built a centralized DLQ and Inngest test harnesses in MergeShip.',
-        type: 'Security / Testing',
-        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3ACoder-s-OG-s',
+        project: 'MergeShip (Coder-s-OG-s)',
+        desc: 'Implemented a centralized Dead Letter Queue (DLQ) with manual retry triggers, built deterministic unit test harnesses for Inngest background workflows, and added action authorization and CI telemetry.',
+        type: 'Backend / Testing',
+        link: 'https://github.com/Coder-s-OG-s/MergeShip/pulls?q=is%3Apr+author%3AAyush4958',
+        docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/coder-s-ogs.md',
         pr: 'PRs ↗',
-        concepts: ['CWE-367', 'OpenSSF Scorecard', 'DLQ', 'Inngest', 'Unit Testing']
+        concepts: ['DLQ', 'Inngest', 'Unit Testing', 'Mock Harnesses']
     },
     {
         project: 'StatWrap (StatTag)',
         desc: 'Achieved a 50x search query speedup via race-safe caching, decoupled O(N * H) AST parsing with a 10k-file circuit breaker, added Rust/Go/SQL/Java parsers, and led Electron/React migrations.',
         type: 'Performance',
         link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3AStatTag',
+        docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/statwrap.md',
         pr: 'PRs ↗',
         concepts: ['Caching', 'AST Parsing', 'Circuit Breaker', 'Electron']
     },
@@ -73,6 +78,7 @@ const contributions = [
         desc: 'Implemented sliding-window BullMQ worker rate limiting, asynchronous webhook queue offloading, Personal Access Token auth, API error standardization, and atomic RLS deletion cascading.',
         type: 'Backend',
         link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Ageturbackend',
+        docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/urbackend.md',
         pr: 'PRs ↗',
         concepts: ['BullMQ', 'Rate Limiting', 'RLS', 'MongoDB', 'API Design']
     },
@@ -81,6 +87,7 @@ const contributions = [
         desc: 'Hardened Docker daemon socket timeout handling and orchestration edge cases, centralized UI error states, and added log severity diagnostics in sv2-ui.',
         type: 'Bitcoin / Mining',
         link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Astratum-mining',
+        docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/bitcoin-ecosystem.md',
         pr: 'PRs ↗',
         concepts: ['Stratum V2', 'Docker', 'Error Diagnostics', 'Observability']
     },
@@ -89,6 +96,7 @@ const contributions = [
         desc: 'Fixed static p5.Vector Friendly Error System bindings, documented accessibility best practices, localized v2 docs, and reviewed AST transpiler and pixel-loop performance PRs in p5.js.',
         type: 'Open Source',
         link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Aprocessing',
+        docLink: 'https://github.com/Ayush4958/Ayush4958/blob/main/processing.md',
         pr: 'PRs ↗',
         concepts: ['JavaScript', 'AST Reviews', 'Performance', 'Accessibility']
     }
@@ -189,30 +197,58 @@ const Achievements = () => {
                             }}>
                                 {item.type}
                             </span>
-                            <a 
-                                href={item.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={{ 
-                                    fontSize: '0.85rem', 
-                                    color: 'var(--fg-tertiary)', 
-                                    textDecoration: 'none',
-                                    fontFamily: 'monospace',
-                                    transition: 'color 0.2s ease, border-color 0.2s ease',
-                                    lineHeight: 1,
-                                    borderBottom: '1px solid transparent'
-                                }}
-                                onMouseEnter={(e) => {
-                                    e.target.style.color = 'var(--accent-orange)';
-                                    e.target.style.borderBottomColor = 'var(--accent-orange)';
-                                }}
-                                onMouseLeave={(e) => {
-                                    e.target.style.color = 'var(--fg-tertiary)';
-                                    e.target.style.borderBottomColor = 'transparent';
-                                }}
-                            >
-                                {item.pr}
-                            </a>
+                            <div style={{ display: 'flex', gap: 'var(--space-sm)', alignItems: 'center' }}>
+                                {item.docLink && (
+                                    <a 
+                                        href={item.docLink}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={{ 
+                                            fontSize: '0.85rem', 
+                                            color: 'var(--fg-tertiary)', 
+                                            textDecoration: 'none',
+                                            fontFamily: 'monospace',
+                                            transition: 'color 0.2s ease, border-color 0.2s ease',
+                                            lineHeight: 1,
+                                            borderBottom: '1px solid transparent'
+                                        }}
+                                        onMouseEnter={(e) => {
+                                            e.target.style.color = 'var(--accent-orange)';
+                                            e.target.style.borderBottomColor = 'var(--accent-orange)';
+                                        }}
+                                        onMouseLeave={(e) => {
+                                            e.target.style.color = 'var(--fg-tertiary)';
+                                            e.target.style.borderBottomColor = 'transparent';
+                                        }}
+                                    >
+                                        DOCS ↗
+                                    </a>
+                                )}
+                                <a 
+                                    href={item.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={{ 
+                                        fontSize: '0.85rem', 
+                                        color: 'var(--fg-tertiary)', 
+                                        textDecoration: 'none',
+                                        fontFamily: 'monospace',
+                                        transition: 'color 0.2s ease, border-color 0.2s ease',
+                                        lineHeight: 1,
+                                        borderBottom: '1px solid transparent'
+                                    }}
+                                    onMouseEnter={(e) => {
+                                        e.target.style.color = 'var(--accent-orange)';
+                                        e.target.style.borderBottomColor = 'var(--accent-orange)';
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        e.target.style.color = 'var(--fg-tertiary)';
+                                        e.target.style.borderBottomColor = 'transparent';
+                                    }}
+                                >
+                                    {item.pr}
+                                </a>
+                            </div>
                         </div>
 
                         <h3 style={{ color: 'var(--fg-primary)', fontSize: '1.25rem', fontFamily: 'var(--font-display)', marginTop: 'var(--space-xs)' }}>
