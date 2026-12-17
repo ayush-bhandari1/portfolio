@@ -29,100 +29,68 @@ const achievements = [
 
 const contributions = [
     {
-        project: 'In-Tree CEL MutatingAdmissionPolicy',
-        desc: 'Resolved cluster node-join bootstrap deadlocks in kubernetes-sigs/node-readiness-controller using CEL MutatingAdmissionPolicy rules to inject DaemonSet tolerations.',
-        type: 'Cloud Native',
-        link: 'https://github.com/kubernetes-sigs/node-readiness-controller/pull/494',
-        pr: '#494',
-        concepts: ['Go', 'Kubernetes', 'CEL', 'Admission Control']
+        project: 'Fedimint (fedimint)',
+        desc: 'Built end-to-end Nostr NIP-87 federation discovery across Rust, WASM, and UniFFI mobile bindings, durable metadata storage, SHA-256 binary/tarball verification, and single-ABI Android Nix targets.',
+        type: 'Bitcoin / L2',
+        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Afedimint',
+        pr: 'PRs ↗',
+        concepts: ['Rust', 'UniFFI', 'Nostr NIP-87', 'Nix', 'SHA-256']
     },
     {
-        project: 'NodeReconciler State Fix & E2E Tests',
-        desc: 'Eliminated a NodeReconciler status state leak where transient evaluation failures persisted in Status.FailedNodes, and added E2E coverage for finalizer cleanup.',
+        project: 'Kubernetes SIGs (kubernetes-sigs)',
+        desc: 'Resolved cluster bootstrap deadlocks in node-readiness-controller with in-tree MutatingAdmissionPolicy CEL rules, fixed NodeReconciler FailedNodes state leaks, and hardened Helm HA deployments.',
         type: 'Cloud Native',
-        link: 'https://github.com/kubernetes-sigs/node-readiness-controller/pull/381',
-        pr: '#381, #359',
-        concepts: ['Go', 'Reconcilers', 'E2E Testing', 'Kubernetes']
+        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Akubernetes-sigs',
+        pr: 'PRs ↗',
+        concepts: ['Go', 'Kubernetes', 'CEL', 'Helm', 'E2E Testing']
     },
     {
-        project: 'Helm Webhook caBundle & Multi-Zone HA',
-        desc: 'Hardened Kubernetes Helm deployments with explicit webhook caBundle injection when cert-manager is disabled and multi-zone topologySpreadConstraints.',
+        project: 'Velero (velero-io)',
+        desc: 'Refactored context.Context propagation across core Kubernetes Secret and Namespace utilities in velero-io/velero to preserve cancellation signals and distributed tracing.',
         type: 'Cloud Native',
-        link: 'https://github.com/kubernetes-sigs/node-readiness-controller/pull/470',
-        pr: '#470, #437',
-        concepts: ['Helm', 'High Availability', 'Webhooks', 'TLS']
-    },
-    {
-        project: 'Context Propagation in Velero Core',
-        desc: 'Refactored context.Context propagation across core Kubernetes Secret and Namespace utilities in velero-io/velero to preserve cancellation signals and tracing.',
-        type: 'Cloud Native',
-        link: 'https://github.com/velero-io/velero/pull/10385',
-        pr: '#10385',
+        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Avelero-io',
+        pr: 'PRs ↗',
         concepts: ['Go', 'Velero', 'context.Context', 'Kubernetes']
     },
     {
-        project: 'Nostr NIP-87 Discovery & UniFFI Bindings',
-        desc: 'Built end-to-end Nostr NIP-87 federation discovery in fedimint-sdk: event parsers, native/WASM relay clients, and UniFFI mobile APIs.',
-        type: 'Bitcoin / L2',
-        link: 'https://github.com/fedimint/fedimint-sdk/pull/471',
-        pr: '#470, #471, #472',
-        concepts: ['Rust', 'UniFFI', 'Nostr', 'WASM']
+        project: 'Coder-s-OG-s (Trajectory-IR & MergeShip)',
+        desc: 'Fixed >= 2^53 JSON integer replay divergence and credential redaction in Trajectory-IR (plus 48+ TOCTOU/Scorecard reviews), and built a centralized DLQ and Inngest test harnesses in MergeShip.',
+        type: 'Security / Testing',
+        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3ACoder-s-OG-s',
+        pr: 'PRs ↗',
+        concepts: ['CWE-367', 'OpenSSF Scorecard', 'DLQ', 'Inngest', 'Unit Testing']
     },
     {
-        project: 'SHA-256 Binary & Release Verification',
-        desc: 'Replaced stubbed binary verification with real SHA-256 checksum checks in fedimint-sdk and built @fedimint/sdk-web release tarball verification.',
-        type: 'Security',
-        link: 'https://github.com/fedimint/fedimint-sdk/pull/321',
-        pr: '#321, #324, #501',
-        concepts: ['SHA-256', 'Supply Chain', 'TypeScript', 'Nix']
-    },
-    {
-        project: 'Consensus Facade & Scanner Timeouts',
-        desc: 'Implemented durable federation metadata storage and consensus projection facades in fedimint-sdk, and separated network vs CPU timeouts in walletv2.',
-        type: 'Bitcoin / L2',
-        link: 'https://github.com/fedimint/fedimint-sdk/pull/389',
-        pr: '#389, #428',
-        concepts: ['Rust', 'Storage', 'Consensus', 'Failure Isolation']
-    },
-    {
-        project: 'Replay Determinism & Security Audits',
-        desc: 'Fixed >= 2^53 JSON integer divergence and built credential redaction filters in Trajectory-IR; led 48+ peer reviews on TOCTOU CWE-367 and Scorecard pinning.',
-        type: 'Security',
-        link: 'https://github.com/Coder-s-OG-s/Trajectory-IR/pull/510',
-        pr: '#510, #356',
-        concepts: ['Security Reviews', 'CWE-367', 'OpenSSF Scorecard', 'Determinism']
-    },
-    {
-        project: '50x Search Cache & 10k AST Circuit Breaker',
-        desc: 'Hardened SearchService query caching with race guards for a 50x speedup and decoupled O(N * H) AST parsing with a 10k-file circuit breaker in StatWrap.',
+        project: 'StatWrap (StatTag)',
+        desc: 'Achieved a 50x search query speedup via race-safe caching, decoupled O(N * H) AST parsing with a 10k-file circuit breaker, added Rust/Go/SQL/Java parsers, and led Electron/React migrations.',
         type: 'Performance',
-        link: 'https://github.com/StatTag/StatWrap/pull/479',
-        pr: '#479, #446',
-        concepts: ['Caching', 'Concurrency', 'AST Parsing', 'Circuit Breaker']
+        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3AStatTag',
+        pr: 'PRs ↗',
+        concepts: ['Caching', 'AST Parsing', 'Circuit Breaker', 'Electron']
     },
     {
-        project: 'BullMQ Rate Limiter & Atomic RLS Engine',
-        desc: 'Built sliding-window BullMQ worker rate limiting, async webhook offloading, PAT auth (#336), and atomic Row-Level Security deletions in urBackend.',
+        project: 'urBackend (geturbackend)',
+        desc: 'Implemented sliding-window BullMQ worker rate limiting, asynchronous webhook queue offloading, Personal Access Token auth, API error standardization, and atomic RLS deletion cascading.',
         type: 'Backend',
-        link: 'https://github.com/geturbackend/urBackend/pull/346',
-        pr: '#346, #223, #232',
-        concepts: ['BullMQ', 'Rate Limiting', 'RLS', 'MongoDB']
+        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Ageturbackend',
+        pr: 'PRs ↗',
+        concepts: ['BullMQ', 'Rate Limiting', 'RLS', 'MongoDB', 'API Design']
     },
     {
-        project: 'Docker Socket Resilience in Stratum V2 UI',
-        desc: 'Hardened Docker daemon orchestration edge cases and surfaced contextual connection-failure diagnostics in stratum-mining/sv2-ui.',
+        project: 'Stratum V2 (stratum-mining)',
+        desc: 'Hardened Docker daemon socket timeout handling and orchestration edge cases, centralized UI error states, and added log severity diagnostics in sv2-ui.',
         type: 'Bitcoin / Mining',
-        link: 'https://github.com/stratum-mining/sv2-ui/pull/283',
-        pr: '#283, #273',
+        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Astratum-mining',
+        pr: 'PRs ↗',
         concepts: ['Stratum V2', 'Docker', 'Error Diagnostics', 'Observability']
     },
     {
-        project: 'Centralized DLQ & Inngest Test Harnesses',
-        desc: 'Implemented a centralized Dead Letter Queue with manual retry triggers and built deterministic unit test harnesses for Inngest workflows in MergeShip.',
-        type: 'Testing',
-        link: 'https://github.com/Coder-s-OG-s/MergeShip/pull/541',
-        pr: '#541, #232',
-        concepts: ['DLQ', 'Inngest', 'Unit Testing', 'Mock Harnesses']
+        project: 'Processing Foundation (processing)',
+        desc: 'Fixed static p5.Vector Friendly Error System bindings, documented accessibility best practices, localized v2 docs, and reviewed AST transpiler and pixel-loop performance PRs in p5.js.',
+        type: 'Open Source',
+        link: 'https://github.com/pulls?q=is%3Apr+author%3AAyush4958+org%3Aprocessing',
+        pr: 'PRs ↗',
+        concepts: ['JavaScript', 'AST Reviews', 'Performance', 'Accessibility']
     }
 ];
 
@@ -243,7 +211,7 @@ const Achievements = () => {
                                     e.target.style.borderBottomColor = 'transparent';
                                 }}
                             >
-                                PR {item.pr}
+                                {item.pr}
                             </a>
                         </div>
 
