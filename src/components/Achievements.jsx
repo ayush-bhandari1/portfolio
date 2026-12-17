@@ -224,30 +224,6 @@ const Achievements = () => {
                                         DOCS ↗
                                     </a>
                                 )}
-                                <a 
-                                    href={item.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style={{ 
-                                        fontSize: '0.85rem', 
-                                        color: 'var(--fg-tertiary)', 
-                                        textDecoration: 'none',
-                                        fontFamily: 'monospace',
-                                        transition: 'color 0.2s ease, border-color 0.2s ease',
-                                        lineHeight: 1,
-                                        borderBottom: '1px solid transparent'
-                                    }}
-                                    onMouseEnter={(e) => {
-                                        e.target.style.color = 'var(--accent-orange)';
-                                        e.target.style.borderBottomColor = 'var(--accent-orange)';
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        e.target.style.color = 'var(--fg-tertiary)';
-                                        e.target.style.borderBottomColor = 'transparent';
-                                    }}
-                                >
-                                    {item.pr}
-                                </a>
                             </div>
                         </div>
 

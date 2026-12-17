@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 const navItems = [
     { name: 'ABOUT', id: 'about' },
-    { name: 'PROJECTS', id: 'projects' },
+    // { name: 'PROJECTS', id: 'projects' },
     { name: 'SKILLS', id: 'skills' },
     { name: 'ACHIEVEMENTS', id: 'achievements' },
 ];

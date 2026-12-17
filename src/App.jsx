@@ -16,7 +16,7 @@ function App() {
         <div id="about">
           <Hero />
         </div>
-        <Projects />
+        {/* <Projects /> */}
         <Skills />
         <Achievements />
       </main>
