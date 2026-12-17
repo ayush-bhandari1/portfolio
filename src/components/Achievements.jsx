@@ -2,16 +2,24 @@ import { motion } from 'framer-motion';
 
 const achievements = [
     {
+        title: 'Summer of Bitcoin 2026 (Developer Track)',
+        desc: 'Selected participant in the Developer Track, contributing to Bitcoin and Layer-2 open-source infrastructure across Fedimint SDK and Stratum V2.'
+    },
+    {
+        title: 'Smart India Hackathon 2026 — Internal Winner',
+        desc: 'Internal winner; led system architecture, backend engineering, and end-to-end delivery across a multidisciplinary team.'
+    },
+    {
+        title: 'Polaris Fellowship (Round 2)',
+        desc: 'Advanced to Round 2 of the Polaris Fellowship on systems engineering and open-source track record.'
+    },
+    {
+        title: 'Open Source Connect India 2026 — Mentor',
+        desc: 'Selected as a Mentor to guide contributors through production open-source workflows, architecture decisions, and PR reviews.'
+    },
+    {
         title: 'GirlScript Summer of Code (GSSoC) \'26',
-        desc: 'Successfully cleared GSSoC 2026 and actively working as a dedicated open-source contributor.'
-    },
-    {
-        title: 'SIH, NIT Campus Hackathon',
-        desc: 'Led a multidisciplinary team through ideation, system design, and delivery. Contributed as full-stack developer ensuring integration.'
-    },
-    {
-        title: 'DU HACK Hackathon',
-        desc: 'Backend and blockchain developer focusing on API design, data integrity, and decentralized components.'
+        desc: 'Selected open-source contributor; delivered backend, testing, and architectural improvements across partner repositories.'
     },
     {
         title: 'Bitshala Cohort (LBTC & Lightning Network)',
@@ -21,68 +29,100 @@ const achievements = [
 
 const contributions = [
     {
-        project: 'Security Warning System for Git-Tracked Sensitive Files',
-        desc: 'Engineered a detection pipeline to scan Git-tracked files against sensitive patterns, generating preemptive warnings to prevent credential leaks.',
+        project: 'In-Tree CEL MutatingAdmissionPolicy',
+        desc: 'Resolved cluster node-join bootstrap deadlocks in kubernetes-sigs/node-readiness-controller using CEL MutatingAdmissionPolicy rules to inject DaemonSet tolerations.',
+        type: 'Cloud Native',
+        link: 'https://github.com/kubernetes-sigs/node-readiness-controller/pull/494',
+        pr: '#494',
+        concepts: ['Go', 'Kubernetes', 'CEL', 'Admission Control']
+    },
+    {
+        project: 'NodeReconciler State Fix & E2E Tests',
+        desc: 'Eliminated a NodeReconciler status state leak where transient evaluation failures persisted in Status.FailedNodes, and added E2E coverage for finalizer cleanup.',
+        type: 'Cloud Native',
+        link: 'https://github.com/kubernetes-sigs/node-readiness-controller/pull/381',
+        pr: '#381, #359',
+        concepts: ['Go', 'Reconcilers', 'E2E Testing', 'Kubernetes']
+    },
+    {
+        project: 'Helm Webhook caBundle & Multi-Zone HA',
+        desc: 'Hardened Kubernetes Helm deployments with explicit webhook caBundle injection when cert-manager is disabled and multi-zone topologySpreadConstraints.',
+        type: 'Cloud Native',
+        link: 'https://github.com/kubernetes-sigs/node-readiness-controller/pull/470',
+        pr: '#470, #437',
+        concepts: ['Helm', 'High Availability', 'Webhooks', 'TLS']
+    },
+    {
+        project: 'Context Propagation in Velero Core',
+        desc: 'Refactored context.Context propagation across core Kubernetes Secret and Namespace utilities in velero-io/velero to preserve cancellation signals and tracing.',
+        type: 'Cloud Native',
+        link: 'https://github.com/velero-io/velero/pull/10385',
+        pr: '#10385',
+        concepts: ['Go', 'Velero', 'context.Context', 'Kubernetes']
+    },
+    {
+        project: 'Nostr NIP-87 Discovery & UniFFI Bindings',
+        desc: 'Built end-to-end Nostr NIP-87 federation discovery in fedimint-sdk: event parsers, native/WASM relay clients, and UniFFI mobile APIs.',
+        type: 'Bitcoin / L2',
+        link: 'https://github.com/fedimint/fedimint-sdk/pull/471',
+        pr: '#470, #471, #472',
+        concepts: ['Rust', 'UniFFI', 'Nostr', 'WASM']
+    },
+    {
+        project: 'SHA-256 Binary & Release Verification',
+        desc: 'Replaced stubbed binary verification with real SHA-256 checksum checks in fedimint-sdk and built @fedimint/sdk-web release tarball verification.',
+        type: 'Security',
+        link: 'https://github.com/fedimint/fedimint-sdk/pull/321',
+        pr: '#321, #324, #501',
+        concepts: ['SHA-256', 'Supply Chain', 'TypeScript', 'Nix']
+    },
+    {
+        project: 'Consensus Facade & Scanner Timeouts',
+        desc: 'Implemented durable federation metadata storage and consensus projection facades in fedimint-sdk, and separated network vs CPU timeouts in walletv2.',
+        type: 'Bitcoin / L2',
+        link: 'https://github.com/fedimint/fedimint-sdk/pull/389',
+        pr: '#389, #428',
+        concepts: ['Rust', 'Storage', 'Consensus', 'Failure Isolation']
+    },
+    {
+        project: 'Replay Determinism & Security Audits',
+        desc: 'Fixed >= 2^53 JSON integer divergence and built credential redaction filters in Trajectory-IR; led 48+ peer reviews on TOCTOU CWE-367 and Scorecard pinning.',
+        type: 'Security',
+        link: 'https://github.com/Coder-s-OG-s/Trajectory-IR/pull/510',
+        pr: '#510, #356',
+        concepts: ['Security Reviews', 'CWE-367', 'OpenSSF Scorecard', 'Determinism']
+    },
+    {
+        project: '50x Search Cache & 10k AST Circuit Breaker',
+        desc: 'Hardened SearchService query caching with race guards for a 50x speedup and decoupled O(N * H) AST parsing with a 10k-file circuit breaker in StatWrap.',
+        type: 'Performance',
+        link: 'https://github.com/StatTag/StatWrap/pull/479',
+        pr: '#479, #446',
+        concepts: ['Caching', 'Concurrency', 'AST Parsing', 'Circuit Breaker']
+    },
+    {
+        project: 'BullMQ Rate Limiter & Atomic RLS Engine',
+        desc: 'Built sliding-window BullMQ worker rate limiting, async webhook offloading, PAT auth (#336), and atomic Row-Level Security deletions in urBackend.',
         type: 'Backend',
-        link: 'https://github.com/StatTag/StatWrap/pull/327',
-        pr: '#327' ,
-        concepts: ['TypeScript', 'GIT', 'Electron', 'React JS']
+        link: 'https://github.com/geturbackend/urBackend/pull/346',
+        pr: '#346, #223, #232',
+        concepts: ['BullMQ', 'Rate Limiting', 'RLS', 'MongoDB']
     },
     {
-        project: 'Author Detection from RMarkdown & Quarto Files',
-        desc: 'Built a recursive metadata extraction engine for RMarkdown and Quarto files, automating author discovery and unifying the parsing pipeline.',
-        type: 'Backend',
-        link: 'https://github.com/StatTag/StatWrap/pull/336',
-        pr: '#336',
-        concepts: ['Recursive Traversal', 'Metadata Extraction', 'Pattern-based Discovery']
+        project: 'Docker Socket Resilience in Stratum V2 UI',
+        desc: 'Hardened Docker daemon orchestration edge cases and surfaced contextual connection-failure diagnostics in stratum-mining/sv2-ui.',
+        type: 'Bitcoin / Mining',
+        link: 'https://github.com/stratum-mining/sv2-ui/pull/283',
+        pr: '#283, #273',
+        concepts: ['Stratum V2', 'Docker', 'Error Diagnostics', 'Observability']
     },
     {
-        project: 'Asynchronous Webhook Processing with BullMQ',
-        desc: 'Migrated synchronous webhooks to a BullMQ background worker, eliminating API bottlenecks and reducing CRUD latency through asynchronous processing.',
-        type: 'Backend',
-        link: 'https://github.com/geturbackend/urBackend/pull/223',
-        pr: '#223',
-        concepts: ['Asynchronous Processing', 'BullMQ', 'Queue Architecture', 'Optimization']
-    },
-    {
-        project: 'API Response Standardization Across Backend',
-        desc: 'Standardized the backend API contract by centralizing error handling and response structures across all Express controllers and global middleware.',
-        type: 'Backend',
-        link: 'https://github.com/geturbackend/urBackend/pull/304',
-        pr: '#304, #299, #270',
-        concepts: ['API Design', 'Middleware Architecture', 'Global Error Handling']
-    },
-    {
-        project: 'Atomic RLS Filter Execution for Deletion Engine',
-        desc: 'Optimized deletion workflows by injecting Row Level Security (RLS) checks directly into MongoDB queries, reducing DB round-trips via atomic operations.',
-        type: 'Backend',
-        link: 'https://github.com/geturbackend/urBackend/pull/232',
-        pr: '#232',
-        concepts: ['RLS', 'MongoDB Atomic Ops', 'Authorization Architecture']
-    },
-    {
-        project: 'Migrating Legacy Electron Setup to Stable Release',
-        desc: 'Upgraded Electron and ecosystem packages, modernizing the app startup lifecycle from legacy initialization to recommended promise-based workflows.',
-        type: 'Dependency Migration',
-        link: 'https://github.com/StatTag/StatWrap/pull/392',
-        pr: '#392',
-        concepts: ['Electron', 'Dependency Management', 'Async Patterns']
-    },
-    {
-        project: 'Modernizing Legacy React Components',
-        desc: 'Migrated frontend codebase to the latest React version by replacing deprecated defaultProps with ES6 default parameter destructuring across 13 components.',
-        type: 'Dependency Migration',
-        link: 'https://github.com/StatTag/StatWrap/pull/385',
-        pr: '#385',
-        concepts: ['React Modernization', 'ES6 Destructuring', 'Legacy Refactoring']
-    },
-    {
-        project: 'Expanding Automated Test Coverage for Inngest Workflows',
-        desc: 'Designed unit tests and mock harnesses for Inngest workflow functions, increasing automated coverage across critical execution paths and building reusable utilities to prevent regressions.',
+        project: 'Centralized DLQ & Inngest Test Harnesses',
+        desc: 'Implemented a centralized Dead Letter Queue with manual retry triggers and built deterministic unit test harnesses for Inngest workflows in MergeShip.',
         type: 'Testing',
-        link: 'https://github.com/Coder-s-OG-s/MergeShip/pull/232',
-        pr: '#232, #120',
-        concepts: ['Unit Testing', 'Mock Harness Design', 'Assertion Patterns']
+        link: 'https://github.com/Coder-s-OG-s/MergeShip/pull/541',
+        pr: '#541, #232',
+        concepts: ['DLQ', 'Inngest', 'Unit Testing', 'Mock Harnesses']
     }
 ];
 
@@ -239,11 +279,12 @@ const Achievements = () => {
                 ))}
             </div>
 
-            {/* Centered Portfolio Button */}
-            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 'var(--space-lg)' }}>
+            {/* Centered GitHub & OSS Directory Buttons */}
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 'var(--space-md)', flexWrap: 'wrap', marginTop: 'var(--space-lg)' }}>
                 <motion.a 
-                    href="https://1drv.ms/w/c/9ff3070b64a6e2d0/IQCHLIPDAlVYR6YTD3w3m3MeAXlwBkUHmtRWfbDcUPaOvEk?e=LdSqrE"
+                    href="https://github.com/Ayush4958"
                     target='_blank'
+                    rel="noopener noreferrer"
                     whileHover={{ 
                         scale: 1.05, 
                         boxShadow: '0 10px 30px -10px rgba(255, 85, 0, 0.6)' 
@@ -265,7 +306,35 @@ const Achievements = () => {
                         gap: '8px'
                     }}
                 >
-                    PORTFOLIO
+                    GITHUB ↗
+                </motion.a>
+                <motion.a 
+                    href="https://github.com/Ayush4958/Ayush4958"
+                    target='_blank'
+                    rel="noopener noreferrer"
+                    whileHover={{ 
+                        scale: 1.05,
+                        borderColor: 'var(--accent-orange)',
+                        color: 'var(--accent-orange)'
+                    }}
+                    whileTap={{ scale: 0.95 }}
+                    style={{
+                        padding: '16px 32px',
+                        fontSize: '1.1rem',
+                        fontFamily: 'monospace',
+                        color: 'var(--fg-primary)',
+                        background: 'transparent',
+                        border: '1px solid var(--border-subtle)',
+                        textDecoration: 'none',
+                        cursor: 'pointer',
+                        fontWeight: 'bold',
+                        letterSpacing: '2px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px'
+                    }}
+                >
+                    OSS INDEX ↗
                 </motion.a>
             </div>
         </section>

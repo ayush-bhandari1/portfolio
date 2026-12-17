@@ -3,24 +3,24 @@ import { motion } from 'framer-motion';
 const projects = [
     {
         id: '01',
-        title: 'Fraud Detector',
-        desc: 'AI-powered FinTech API platform for detecting invoice fraud. Features a complete Scan -> Detect -> Correct pipeline.',
-        tags: ['Node.js', 'Express', 'AI/ML', 'REST'],
-        repo: 'https://github.com/Ayush4958/fraud-detector',
+        title: 'DualGuard',
+        desc: 'Go distributed dual-write consistency & chaos-testing framework eliminating Postgres-to-Kafka dual-writes via atomic pgx.Tx outbox staging, FOR UPDATE SKIP LOCKED workers, and Toxiproxy/SIGKILL verification (8,877 events/sec, 0 discrepancy).',
+        tags: ['Go', 'PostgreSQL', 'Kafka', 'Toxiproxy', 'OpenTelemetry'],
+        repo: 'https://github.com/Ayush4958/dualguard',
     },
     {
         id: '02',
-        title: 'Decentralized Voting System',
-        desc: 'Blockchain-inspired voting platform ensuring tamper-resistant election workflows with secure RBAC.',
-        tags: ['React', 'Supabase', 'Node.js'],
-        repo: 'https://github.com/Ayush4958/decentralized-voting',
+        title: 'NIP-87 Federation Discovery',
+        desc: 'End-to-end Nostr NIP-87 federation discovery stack in fedimint-sdk: event types & parsers, native/WASM relay query client, and cross-language UniFFI bindings for Android and iOS.',
+        tags: ['Rust', 'UniFFI', 'Nostr', 'WASM', 'TypeScript'],
+        repo: 'https://github.com/fedimint/fedimint-sdk/pull/471',
     },
     {
         id: '03',
-        title: 'Academic Record Vault',
-        desc: 'Secure academic record management system focusing on data integrity, verifiability, and long-term trust.',
-        tags: ['Node.js', 'REST API', 'Security'],
-        repo: 'https://github.com/Ayush4958/academic-record',
+        title: 'CEL Admission Controller',
+        desc: 'Resolved cluster bootstrap deadlocks in kubernetes-sigs/node-readiness-controller using in-tree MutatingAdmissionPolicy CEL rules to auto-inject infrastructure DaemonSet tolerations without webhook deadlocks.',
+        tags: ['Go', 'Kubernetes', 'CEL', 'Helm', 'Admission Control'],
+        repo: 'https://github.com/kubernetes-sigs/node-readiness-controller/pull/494',
     }
 ];
 
@@ -57,9 +57,24 @@ const ProjectCard = ({ project, index }) => {
                 transition: 'border-color 0.3s ease'
             }}
         >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 'var(--space-sm)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--space-sm)', marginBottom: 'var(--space-sm)' }}>
                 <h3 style={{ fontSize: '1.5rem', fontFamily: 'var(--font-display)' }}>{project.title}</h3>
-                <span style={{ fontFamily: 'monospace', color: 'var(--accent-orange)' }}>// {project.id}</span>
+                <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                        fontFamily: 'monospace',
+                        color: 'var(--accent-orange)',
+                        whiteSpace: 'nowrap',
+                        borderBottom: '1px solid transparent',
+                        transition: 'border-color 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => { e.currentTarget.style.borderBottomColor = 'var(--accent-orange)'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.borderBottomColor = 'transparent'; }}
+                >
+                    // {project.id} ↗
+                </a>
             </div>
 
             <p style={{ color: 'var(--fg-secondary)', lineHeight: '1.4' }}>{project.desc}</p>

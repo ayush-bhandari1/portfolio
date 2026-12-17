@@ -34,7 +34,7 @@ const Hero = () => {
                         flexWrap: 'wrap'
                     }}
                 >
-                    {[':: FULL_STACK_DEV', ':: OPEN_SOURCE', ':: DISTRIBUTED_SYSTEMS'].map((tag) => (
+                    {[':: SYSTEMS_ENGINEER', ':: OPEN_SOURCE', ':: DISTRIBUTED_SYSTEMS'].map((tag) => (
                         <motion.span 
                             key={tag}
                             variants={{
@@ -97,10 +97,57 @@ const Hero = () => {
                         color: 'var(--fg-secondary)'
                     }}
                 >
-                    Turning broken systems into reliable products.
+                    Building fault-tolerant distributed systems in Go, Rust, and TypeScript.
                     <br />
-                    Focused on Scalable Backend, Kubernetes, and API Architecture.
+                    Upstream contributor to Kubernetes SIGs, Fedimint, Velero, and supply-chain security.
                 </motion.p>
+
+                <motion.div
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: false, margin: "-200px 0px 0px 0px" }}
+                    variants={{
+                        hidden: { opacity: 0, y: 16, transition: { duration: 0.7, ease: "easeInOut" } },
+                        visible: { opacity: 1, y: 0, transition: { duration: 0.9, delay: 0.5 } }
+                    }}
+                    style={{
+                        display: 'flex',
+                        gap: 'var(--space-md)',
+                        marginTop: 'var(--space-lg)',
+                        flexWrap: 'wrap',
+                        fontFamily: 'monospace',
+                        fontSize: '0.85rem'
+                    }}
+                >
+                    {[
+                        { label: 'GITHUB ↗', href: 'https://github.com/Ayush4958' },
+                        { label: 'LINKEDIN ↗', href: 'https://www.linkedin.com/in/ayushbhandari009-ft/' },
+                        { label: 'EMAIL ↗', href: 'mailto:bhandariayush935@gmail.com' }
+                    ].map((link) => (
+                        <a
+                            key={link.label}
+                            href={link.href}
+                            target={link.href.startsWith('http') ? '_blank' : undefined}
+                            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                            style={{
+                                color: 'var(--fg-secondary)',
+                                border: '1px solid var(--border-subtle)',
+                                padding: '6px 14px',
+                                transition: 'color 0.2s ease, border-color 0.2s ease'
+                            }}
+                            onMouseEnter={(e) => {
+                                e.currentTarget.style.color = 'var(--accent-orange)';
+                                e.currentTarget.style.borderColor = 'var(--accent-orange)';
+                            }}
+                            onMouseLeave={(e) => {
+                                e.currentTarget.style.color = 'var(--fg-secondary)';
+                                e.currentTarget.style.borderColor = 'var(--border-subtle)';
+                            }}
+                        >
+                            {link.label}
+                        </a>
+                    ))}
+                </motion.div>
             </div>
         </section>
     );

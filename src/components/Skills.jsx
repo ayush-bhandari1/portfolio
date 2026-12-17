@@ -2,24 +2,24 @@ import { motion } from 'framer-motion';
 
 const skillCategories = [
     {
-        title: 'Frontend',
-        skills: ['HTML', 'CSS', 'JS', 'TS', 'React JS', 'Next JS', 'Tailwind CSS']
+        title: 'Languages',
+        skills: ['Go', 'Rust', 'TypeScript', 'JavaScript', 'Python', 'SQL']
     },
     {
-        title: 'Backend',
-        skills: ['Node.js', 'Express.js', 'MongoDB']
+        title: 'Systems & Cloud Native',
+        skills: ['Kubernetes (CRDs, Admission Control, CEL)', 'Docker', 'Helm', 'Nix', 'Linux', 'UniFFI', 'GitHub Actions CI']
     },
     {
-        title: 'Tools & Libraries',
-        skills: ['Supabase Auth & DB', 'ShadCDN UI', 'Acertinity UI']
+        title: 'Backend, Data & Messaging',
+        skills: ['PostgreSQL (ACID, RLS, SKIP LOCKED)', 'Apache Kafka', 'Redis', 'SQLite', 'Node.js', 'BullMQ', 'MongoDB']
     },
     {
-        title: 'Platforms',
-        skills: ['Netlify', 'Vercel', 'Docker', 'Git & GitHub', 'WSL', 'Postman', 'Bitcoin RPC Command']
+        title: 'Verification & Observability',
+        skills: ['Testcontainers', 'Shopify Toxiproxy', 'Chaos Testing', 'OpenTelemetry', 'Prometheus', 'Grafana', 'Jaeger']
     },
     {
-        title: 'Software Development',
-        skills: ['Full Stack Web-Development', 'API Architecture', 'Secure Auth & RBAC', 'Debugging & Optimization']
+        title: 'Frontend & Ecosystem',
+        skills: ['React', 'Next.js', 'Electron', 'REST & WebSockets']
     }
 ];
 
