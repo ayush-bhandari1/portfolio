@@ -120,7 +120,7 @@ const contributions = [
 
 const Achievements = () => {
     return (
-        <section id="achievements" className="container" style={{ paddingBottom: 'var(--space-2xl)' }}>
+        <section id="achievements" className="container" style={{ paddingBottom: 'var(--space-2xl)', scrollMarginTop: '80px' }}>
             {/* Achievements Header */}
             <div style={{
                 display: 'flex',
@@ -159,13 +159,14 @@ const Achievements = () => {
             </div>
 
             {/* Open Source Header */}
-            <div style={{
+            <div id="open-source" style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: 'var(--space-md)',
                 marginBottom: 'var(--space-lg)',
                 borderBottom: '1px solid var(--border-subtle)',
-                paddingBottom: 'var(--space-sm)'
+                paddingBottom: 'var(--space-sm)',
+                scrollMarginTop: '80px'
             }}>
                 <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}>OPEN SOURCE</h2>
                 <span style={{ flexGrow: 1, height: '1px', background: 'var(--border-subtle)' }}></span>

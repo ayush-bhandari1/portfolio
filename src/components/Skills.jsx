@@ -25,7 +25,7 @@ const skillCategories = [
 
 const Skills = () => {
     return (
-        <section id="skills" className="container" style={{ paddingBottom: 'var(--space-2xl)' }}>
+        <section id="skills" className="container" style={{ paddingBottom: 'var(--space-2xl)', scrollMarginTop: '80px' }}>
             <div style={{
                 display: 'flex',
                 alignItems: 'center',
