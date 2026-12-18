@@ -41,6 +41,13 @@ html, body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   cursor: crosshair; /* Precision feel */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 /* Typography Defaults */

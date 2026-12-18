@@ -97,9 +97,7 @@ const Hero = () => {
                         color: 'var(--fg-secondary)'
                     }}
                 >
-                    Engineering fault-tolerant systems in Go, Rust, and TypeScript.
-                    <br />
-                    Shipping upstream across Kubernetes, Bitcoin L2, and security tooling.
+                    Go • Rust • TypeScript • Kubernetes • Bitcoin L2 • Security
                 </motion.p>
             </div>
         </section>
